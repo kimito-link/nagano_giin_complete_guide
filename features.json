@@ -1,0 +1,47 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（長野県議員訪問ガイド・県議と市町村議の連絡先）",
+      "anchors": [
+        { "file": "index.html", "contains": "長野県議員訪問ガイド | 公的連絡先完全リスト" },
+        { "file": "index.html", "contains": "id=\"prefectural\"" },
+        { "file": "index.html", "contains": "id=\"municipal\"" }
+      ]
+    },
+    {
+      "name": "議員を探す検索",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"globalSearch\"" },
+        { "file": "index.html", "contains": "function setupGlobalSearch" }
+      ]
+    },
+    {
+      "name": "訪問申告（グループ内で誰が訪問したか記録する）",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"visitSubmitButton\"" },
+        { "file": "index.html", "contains": "function submitVisitReport" },
+        { "file": "index.html", "contains": "id=\"visitGroupCode\"" }
+      ]
+    },
+    {
+      "name": "訪問のピン地図",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"visitMap\"" },
+        { "file": "index.html", "contains": "function renderVisitMap" }
+      ]
+    },
+    {
+      "name": "訪問申告の API（/api/visits）",
+      "anchors": [
+        { "file": "api/visits.js", "contains": "module.exports = async function handler" },
+        { "file": "api/visits.js", "contains": "nagano_visit_reports" },
+        { "file": "index.html", "contains": "fetch('/api/visits'" }
+      ]
+    },
+    {
+      "name": "本番公開の仕組み（main で Vercel に出す）",
+      "anchors": [{ "file": ".github/workflows/vercel.yml", "contains": "vercel deploy --prod" }]
+    }
+  ]
+}
