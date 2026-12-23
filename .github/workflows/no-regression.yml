@@ -33,7 +33,7 @@ permissions:
   issues: read   # 未確認（verify-pending）の Issue を数える（check-real-verification）
 
 env:
-  SMOKE_URL: ''   # 例: https://example.com
+  SMOKE_URL: 'https://naganogiincompleteguide.vercel.app'   # 本番（Vercel）。公開の直後と週1に features.json の smoke を開く
 
 jobs:
   no-regression:
