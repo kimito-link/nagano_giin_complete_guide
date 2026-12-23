@@ -7,7 +7,8 @@
         { "file": "index.html", "contains": "長野県議員訪問ガイド | 公的連絡先完全リスト" },
         { "file": "index.html", "contains": "id=\"prefectural\"" },
         { "file": "index.html", "contains": "id=\"municipal\"" }
-      ]
+      ],
+      "smoke": [ { "path": "/", "contains": "長野県議員訪問ガイド" } ]
     },
     {
       "name": "議員を探す検索",
